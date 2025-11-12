@@ -1,0 +1,20 @@
+{% extends 'vehicles/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if vehicle.image %}
+    <img src="{{ vehicle.image.url }}" class="img-fluid" alt="{{ vehicle.name }}">
+    {% else %}
+    <div style="height:300px;background:#222;display:flex;align-items:center;justify-content:center;color:#999">No image</div>
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h2>{{ vehicle.brand }} {{ vehicle.name }}</h2>
+    <p><strong>Price:</strong> ₹{{ vehicle.price }}</p>
+    <p><strong>Fuel:</strong> {{ vehicle.fuel_type }}</p>
+    <p><strong>Transmission:</strong> {{ vehicle.transmission }}</p>
+    <p>{{ vehicle.description }}</p>
+    <a href="/bookings/book/{{ vehicle.id }}/" class="btn btn-primary">Book / Inquire</a>
+  </div>
+</div>
+{% endblock %}
